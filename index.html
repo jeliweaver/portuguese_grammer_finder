@@ -135,7 +135,8 @@ button{font:inherit;color:inherit}
 .bk-sum strong{font-size:15px}
 .bk-sum .bk-st{font-size:14px;color:var(--mute)}
 .bk-sum .bk-go{margin-left:auto;font-size:14px;font-weight:600;color:var(--pfm)}
-.books[open] .bk-go{display:none}
+.bk-go{display:inline-flex;align-items:center;gap:4px}.bk-go .chev{transition:transform .2s}.books[open] .bk-go .chev{transform:rotate(180deg)}.books:not([open]) .bk-hide-t,.books[open] .bk-open-t{display:none}
+.bk-close{display:inline-flex;align-items:center;gap:6px;margin-top:14px;background:none;border:1px solid var(--line);border-radius:10px;padding:0 14px;min-height:40px;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer}.bk-close .chev{transform:rotate(180deg)}.bk-close:hover{border-color:var(--mute)}
 .bk-body{padding:0 0 18px}
 .bk-list{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
 .bk-list li{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
@@ -151,13 +152,14 @@ button{font:inherit;color:inherit}
 .bk-msg:empty{display:none}
 </style>
 <details class="books" id="books">
-  <summary class="wrap"><span class="bk-sum"><strong>Your PDF books</strong><span class="bk-st" id="bk-st"></span><span class="bk-go">Add or manage</span></span></summary>
+  <summary class="wrap"><span class="bk-sum"><strong>Your PDF books</strong><span class="bk-st" id="bk-st"></span><span class="bk-go"><span class="bk-open-t">Add or manage</span><span class="bk-hide-t">Hide</span><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></span></summary>
   <div class="wrap bk-body">
     <ul class="bk-list" id="bk-list"></ul>
     <div class="bk-row"><button class="bk-add" id="bk-add" type="button">Add PDF books</button>
       <p class="bk-note">Choose your copies of Portuguese for Missionaries, the Language Guides and, for Spanish speakers, the Guía del Idioma Portugués and Vocabulario y frases (you can pick them all at once). The app works out which book is which. They stay in this browser on this device and are never uploaded, so the page buttons work with no Church sign-in.</p></div>
     <input id="bk-file" type="file" accept="application/pdf,.pdf" multiple hidden>
     <p class="bk-msg" id="bk-msg" aria-live="polite"></p>
+    <button type="button" class="bk-close" id="bk-close"><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>Hide PDF books</button>
   </div>
 </details>
 
@@ -226,7 +228,7 @@ main{padding:22px 0 40px}
 .pgb:hover{background:var(--soft)}
 .pgb.need{border-style:dashed;color:var(--mute);font-weight:500}
 .pgb svg{width:15px;height:15px;flex:none}
-@media (max-width:600px){.row{grid-template-columns:4.9em minmax(0,1fr);gap:10px}.big{font-size:20px}.big.long{font-size:14px}.chead,.grp,.summ,.notes,.rel{padding-left:14px;padding-right:14px}.ask button{padding:0 14px}}
+@media (max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:2px;padding:10px 0}.big{font-size:21px;text-align:left;white-space:normal;overflow-wrap:anywhere}.big.long{font-size:17px}.big.sym{line-height:1.4}.big small{font-size:13px}.chead,.grp,.summ,.notes,.rel{padding-left:14px;padding-right:14px}.ask button{padding:0 14px}}
 </style>
 <main class="wrap">
   <p class="status" id="status" aria-live="polite"></p>
@@ -235,7 +237,14 @@ main{padding:22px 0 40px}
 </main>
 
 <style>
-.browse{border-top:1px solid var(--line);background:var(--soft);padding:26px 0 10px}
+.browse{border-top:1px solid var(--line);background:var(--soft);padding:6px 0}
+.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;min-height:52px;padding:8px 0}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{margin:0!important}
+.fold>summary .chev{flex:none;color:var(--mute);transition:transform .2s;width:24px;height:24px}
+.fold[open]>summary .chev{transform:rotate(180deg)}
+.fold>summary:hover .chev{color:var(--ink)}
+.fold[open]>summary{margin-bottom:6px}
 .browse h2{font:600 24px/1.2 Literata,Georgia,serif;margin:0 0 4px}
 .browse p{margin:0 0 16px;color:var(--mute)}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px 26px;margin-bottom:18px}
@@ -243,23 +252,26 @@ main{padding:22px 0 40px}
 .bgrid ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .bgrid button{background:none;border:0;padding:5px 0;text-align:left;cursor:pointer;color:var(--ink);font-size:15px;line-height:1.35}
 .bgrid button:hover{text-decoration:underline;text-underline-offset:3px}
-.legend{padding:22px 0 36px;font-size:15px;color:var(--mute)}
+.legend{padding:6px 0 30px;font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
 .legend h2{font:600 20px Literata,Georgia,serif;color:var(--ink);margin:0 0 10px}
 .legend dl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 18px;margin:0}
 .legend dt{color:var(--ink);font-weight:600;display:flex;gap:8px;align-items:center}
 .legend dd{margin:0}
 @media (max-width:600px){.legend dl{grid-template-columns:minmax(0,1fr)}.legend dd{margin-bottom:8px}}
 </style>
-<section class="browse" aria-labelledby="bh">
+<section class="browse" id="browse" aria-labelledby="bh">
   <div class="wrap">
-    <h2 id="bh">Browse every topic</h2>
-    <p>Grouped the way Portuguese for Missionaries groups its chapters. Tap one to see where it is.</p>
-    <div class="bgrid" id="bgrid"></div>
+    <details class="fold" id="browse-d">
+      <summary><h2 id="bh">Browse every topic</h2><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
+      <p>Grouped the way Portuguese for Missionaries groups its chapters. Tap one to see where it is.</p>
+      <div class="bgrid" id="bgrid"></div>
+    </details>
   </div>
 </section>
 <footer class="legend">
   <div class="wrap">
-    <h2>What the results point to</h2>
+    <details class="fold">
+    <summary><h2>What the results point to</h2><svg class="chev" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
     <dl>
       <dt><i class="sq" style="background:var(--pfm)"></i>Portuguese for Missionaries</dt><dd>The grammar book (Aug 2019). The Brazilian and Continental editions have the same chapters and page numbers. Answers are on pp. 193–223. In Embark, the English-speaker programs carry it as chapter files under Resources → Portuguese for Missionaries.</dd>
       <dt><i class="sq" style="background:var(--lg)"></i>Language Guide</dt><dd>The MTC classroom guide (2015): missionary tasks pp. 20–33 and one-page board displays pp. 34–97. The Brazil and Continental guides share page numbers. Only the Brazil guide has the Grammar Tips page (p. 98), and the appendix pages after it differ.</dd>
@@ -270,6 +282,7 @@ main{padding:22px 0 40px}
       <dt>The two switches</dt><dd>“Studying” picks Brazilian or Continental page numbers, lesson numbers and notes. “Native language” changes the Embark directions: Spanish speakers get the from-Español menus and MTC Task numbers, resources missing from those programs are marked, and the Spanish-edition books appear. “Both” shows everything.</dd>
       <dt><i class="sq" style="background:var(--es)"></i>Spanish-edition books</dt><dd>For Spanish speakers: the Guía del Idioma Portugués (2013, Spanish to Portuguese, Brazil), Vocabulario y frases para misioneros (2011, Spanish to Portuguese, Brazil), and the pages of Portugués para Misioneros that the Guía points to. Guía and Vocabulario y frases results have page buttons once you add their PDFs. With Native language set to Español, the app shows only these and the from-Español Embark programs; when they don’t cover a question, it says so and offers the English resources instead.</dd>
     </dl>
+    </details>
   </div>
 </footer>
 
@@ -1786,14 +1799,14 @@ const hasEs = x => { const G = rowsFor(x.t); return G.es.length > 0 || G.emb.len
 function render(r, q, example, forceEn) {
   last = r; lastQ = q; lastForce = !!forceEn;
   const st = $('#status'), qk = $('#quick'), out = $('#results');
-  if (!q.trim()) { st.textContent = 'Type a question, pick an example, or browse the topics below.'; qk.innerHTML = ''; out.innerHTML = ''; return; }
+  if (!q.trim()) { st.innerHTML = 'Type a question, pick an example, or <a href="#browse" data-browse>browse every topic</a>.'; qk.innerHTML = ''; out.innerHTML = ''; return; }
   if (!r.topics.length && !r.gti.length) {
     st.textContent = '';
     qk.innerHTML = '';
     const sg = r.suggest || [];
     out.innerHTML = sg.length
-      ? `<div class="empty"><h2>Nothing matched “${esc(q)}” exactly. Did you mean…</h2><ul class="dym">${sg.map(t => `<li><button type="button" data-topic="${esc(t.id)}"><b>${esc(t.t)}</b><span>${esc(t.s || '')}</span></button></li>`).join('')}</ul><p>Or try a grammar term (subjunctive, preterit, por vs para), a Portuguese word (lhe, como, cujo), or browse every topic below.</p></div>`
-      : `<div class="empty"><h2>Nothing matched “${esc(q)}”</h2><p>Try describing what you want to say (tell a story, talk about the future, be polite), a grammar term (subjunctive, preterit, por vs para), a Portuguese word (lhe, como, cujo), or browse every topic below.</p></div>`;
+      ? `<div class="empty"><h2>Nothing matched “${esc(q)}” exactly. Did you mean…</h2><ul class="dym">${sg.map(t => `<li><button type="button" data-topic="${esc(t.id)}"><b>${esc(t.t)}</b><span>${esc(t.s || '')}</span></button></li>`).join('')}</ul><p>Or try a grammar term (subjunctive, preterit, por vs para), a Portuguese word (lhe, como, cujo), or <a href="#browse" data-browse>browse every topic</a>.</p></div>`
+      : `<div class="empty"><h2>Nothing matched “${esc(q)}”</h2><p>Try describing what you want to say (tell a story, talk about the future, be polite), a grammar term (subjunctive, preterit, por vs para), a Portuguese word (lhe, como, cujo), or <a href="#browse" data-browse>browse every topic</a>.</p></div>`;
     return;
   }
   const saved = nat, spanish = nat === 'es';
@@ -1869,6 +1882,8 @@ document.querySelectorAll('.seg input').forEach(i => i.addEventListener('change'
 }));
 
 $('#bk-add').addEventListener('click', () => { pending = null; $('#bk-file').click(); });
+$('#bk-close').addEventListener('click', () => { $('#books').open = false; $('#books').scrollIntoView({behavior:'smooth', block:'nearest'}); });
+document.addEventListener('click', e => { const a = e.target.closest('[data-browse]'); if (!a) return; e.preventDefault(); $('#browse-d').open = true; $('#browse').scrollIntoView({behavior:'smooth', block:'start'}); });
 $('#bk-file').addEventListener('change', e => { const fs = [...e.target.files]; e.target.value = ''; if (fs.length) { if (pending) openPages(pending); else $('#books').open = true; addFiles(fs, pending && pending.s); } });
 $('#bk-list').addEventListener('click', e => { const r = e.target.closest('[data-rm]'); if (r) removeBook(r.dataset.rm); });
 $('#pv-x').addEventListener('click', closeViewer);
